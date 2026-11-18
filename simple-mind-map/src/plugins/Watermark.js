@@ -1,6 +1,6 @@
 import { Text, G } from '@svgdotjs/svg.js'
 import { degToRad, camelCaseToHyphen } from '../utils'
-import merge from 'deepmerge'
+import merge from '../utils/mergeOptions.mjs'
 
 // 水印插件
 class Watermark {

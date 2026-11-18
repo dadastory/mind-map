@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import mergeOptions from '../src/utils/mergeOptions.mjs'
+
+test('native option arrays retain index merging and unique default entries', () => {
+  const defaults = { values: [{ font: 'native', size: 16 }, 'keep', 7] }
+  assert.deepEqual(mergeOptions(defaults, { values: [{ size: 20 }, 'keep', 8] }), {
+    values: [{ font: 'native', size: 20 }, 'keep', 7, 8]
+  })
+  assert.equal(defaults.values[0].size, 16)
+})
+
+test('native option values retain identity and theme arrays can replace defaults', () => {
+  const nodes = [{ id: 'node' }]
+  assert.equal(mergeOptions({}, { nodes }).nodes, nodes)
+  assert.deepEqual(mergeOptions({ values: [1] }, { values: [2] }, {
+    arrayMerge: (_target, source) => source
+  }), { values: [2] })
+})
+
+test('untrusted option objects cannot overwrite an inherited property', () => {
+  const actual = mergeOptions({}, JSON.parse('{"__proto__":{"polluted":true}}'))
+  assert.equal({}.polluted, undefined)
+  assert.equal(Object.hasOwn(actual, '__proto__'), false)
+})

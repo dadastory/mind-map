@@ -12,42 +12,42 @@
     "ai:serve": "node ./scripts/ai.js"
   },
   "dependencies": {
-    "@toast-ui/editor": "^3.1.5",
-    "axios": "^1.7.9",
-    "codemirror": "^5.65.16",
-    "core-js": "^3.6.5",
-    "element-ui": "^2.15.1",
-    "highlight.js": "^10.7.3",
-    "katex": "^0.16.9",
-    "simple-mind-map": "^0.14.0-fix.3",
-    "simple-mind-map-plugin-themes": "^1.0.0",
-    "v-viewer": "^1.6.4",
-    "vue": "^2.6.11",
-    "vue-i18n": "^8.27.2",
-    "vue-router": "^3.5.1",
-    "vuex": "^3.6.2",
-    "xlsx": "^0.18.5",
+    "@toast-ui/editor": "3.2.3",
+    "axios": "1.21.1",
+    "codemirror": "6.0.2",
+    "core-js": "3.51.0",
+    "deepmerge": "4.3.1",
+    "element-ui": "2.15.14",
+    "highlight.js": "11.12.0",
+    "katex": "0.19.1",
+    "simple-mind-map": "file:../simple-mind-map",
+    "simple-mind-map-plugin-themes": "1.0.1",
+    "v-viewer": "1.7.4",
+    "vue": "2.7.16",
+    "vue-i18n": "8.28.2",
+    "vue-router": "3.6.5",
+    "vuex": "3.6.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "yjs": "13.6.33"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "^4.5.0",
-    "@vue/cli-plugin-eslint": "^4.5.0",
-    "@vue/cli-service": "^4.5.0",
-    "babel-eslint": "^10.1.0",
-    "chokidar": "^3.5.3",
-    "esbuild": "^0.17.15",
-    "eslint": "^6.7.2",
-    "eslint-plugin-vue": "^6.2.2",
-    "express": "^4.21.2",
-    "less": "^3.12.2",
-    "less-loader": "^7.1.0",
-    "markdown-it": "^13.0.1",
-    "markdown-it-checkbox": "^1.1.0",
-    "prettier": "^1.19.1",
-    "vconsole": "^3.15.1",
-    "vue-template-compiler": "^2.6.11",
-    "webpack": "^4.44.2",
-    "webpack-dynamic-public-path": "^1.0.8"
+    "@vue/cli-plugin-babel": "5.0.9",
+    "@vue/cli-plugin-eslint": "5.0.9",
+    "@vue/cli-service": "5.0.9",
+    "chokidar": "6.0.0",
+    "esbuild": "0.28.2",
+    "eslint": "8.57.1",
+    "eslint-plugin-vue": "10.12.1",
+    "express": "5.3.0",
+    "less": "4.9.1",
+    "less-loader": "13.1.0",
+    "markdown-it": "15.0.3",
+    "markdown-it-checkbox": "1.1.0",
+    "prettier": "3.10.1",
+    "vconsole": "3.15.1",
+    "webpack": "5.112.2",
+    "@babel/eslint-parser": "7.29.13",
+    "vue-eslint-parser": "10.4.2"
   },
   "eslintConfig": {
     "root": true,
@@ -55,11 +55,11 @@
       "node": true
     },
     "extends": [
-      "plugin:vue/essential",
+      "plugin:vue/vue2-essential",
       "eslint:recommended"
     ],
     "parserOptions": {
-      "parser": "babel-eslint"
+      "parser": "@babel/eslint-parser"
     },
     "rules": {}
   },
@@ -67,5 +67,16 @@
     "> 1%",
     "last 2 versions",
     "not dead"
-  ]
+  ],
+  "overrides": {
+    "dompurify": "3.4.18",
+    "cross-spawn@^5.0.0": "7.0.6",
+    "esbuild": "0.28.2",
+    "postcss": "8.5.33",
+    "serialize-javascript": "7.1.4",
+    "webpack-dev-server": "5.2.7",
+    "sockjs": {
+      "uuid": "14.0.3"
+    }
+  }
 }

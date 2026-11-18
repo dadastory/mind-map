@@ -1,3 +1,4 @@
+import './publicPath'
 import * as Y from 'yjs'
 import Cooperate from 'simple-mind-map/src/plugins/Cooperate'
 import {

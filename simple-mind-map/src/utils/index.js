@@ -6,7 +6,7 @@ import {
 } from '../constants/constant'
 import MersenneTwister from './mersenneTwister'
 import { ForeignObject } from '@svgdotjs/svg.js'
-import merge from 'deepmerge'
+import merge from './mergeOptions.mjs'
 import { lineStyleProps } from '../theme/default'
 
 //  深度优先遍历树

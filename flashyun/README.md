@@ -37,9 +37,14 @@ Presence accepts standard public `user`/`mindmap` awareness states while retaini
 the original WebRTC shape. FlashYun uses the parent provider's awareness authority
 and an iframe transport proxy, with independent Y.Doc client IDs.
 
-Web webpack aliases resolve `simple-mind-map` to this fork's source and Yjs to
-the pinned Web dependency. The takeover export exposes this same Cooperate class
-and pure codec to the iframe adapter. Historical/thumbnail instances do not
+The Web uses Vue CLI 5 / webpack 5. Its native lock installs this local library
+with `install-links=true`; webpack aliases still resolve `simple-mind-map` to
+this fork's source and Yjs to the pinned Web dependency. A direct Web deepmerge
+pin ensures aliased source uses the current library dependency rather than
+Element UI's older transitive major. `mergeOptions.mjs` preserves native
+array/default semantics with the current deepmerge. The first entry module
+sets webpack's native public path from the existing host asset path. The takeover
+export exposes this same Cooperate class and pure codec to the iframe adapter. Historical/thumbnail instances do not
 attach the plugin. Build with the official Vue CLI through
 `packages/mind-map-editor/build-upstream.mjs` in the enclosing repository.
 

@@ -1,0 +1,27 @@
+# Native OSV exceptions for this input directory only.
+# Evidence: tools/security/reviews/dependency-exceptions-2026-11-18.md
+
+[[IgnoredVulns]]
+id = "CVE-2023-30533"
+effectiveUntil = 2027-02-18
+reason = "Official SheetJS CDN0.20.3 with locked SRI exceeds the publisher fixed0.19.3; OSV npm-wide introduced0 metadata is a false positive for this official non-npm distribution. Exact artifact=third_party/mind-map/web/package-lock.json; reviewed lock SHA256=863b54d399e36871d3f6792b13d68f22b6e5bddac9ca097581a91500bc8aa9c2; owner=security; review=2027-02-18. Revalidate on graph/target changes."
+
+[[IgnoredVulns]]
+id = "CVE-2024-22363"
+effectiveUntil = 2027-02-18
+reason = "Official SheetJS CDN0.20.3 with locked SRI exceeds the publisher fixed0.20.2; OSV npm-wide introduced0 metadata is a false positive for this official non-npm distribution. Exact artifact=third_party/mind-map/web/package-lock.json; reviewed lock SHA256=863b54d399e36871d3f6792b13d68f22b6e5bddac9ca097581a91500bc8aa9c2; owner=security; review=2027-02-18. Revalidate on graph/target changes."
+
+[[IgnoredVulns]]
+id = "CVE-2024-9506"
+effectiveUntil = 2027-02-18
+reason = "Vue2.7.16 compiler parseHTML is absent from the shipped runtime-only build (runtimeCompiler:false; vue/dist/vue.runtime.esm.js). SFC compilation uses repository templates; ElementUI stable peer requires Vue2. Exact artifact=third_party/mind-map/web/package-lock.json; reviewed lock SHA256=863b54d399e36871d3f6792b13d68f22b6e5bddac9ca097581a91500bc8aa9c2; owner=security; review=2027-02-18. Revalidate on graph/target changes."
+
+[[IgnoredVulns]]
+id = "CVE-2026-112366"
+effectiveUntil = 2027-02-18
+reason = "Picomatch2.3.2/4.0.7 occurs only in the native dev graph (Vite/Vitest/CLI/codegen), never runtime imports; no fixed stable release exists. Exact artifact=third_party/mind-map/web/package-lock.json; reviewed lock SHA256=863b54d399e36871d3f6792b13d68f22b6e5bddac9ca097581a91500bc8aa9c2; owner=security; review=2027-02-18. Revalidate on graph/target changes."
+
+[[IgnoredVulns]]
+id = "CVE-2025-15056"
+effectiveUntil = 2027-02-18
+reason = "Quill2.0.3 upstream semantic export remains affected, but this exact consumer registers DOM-serialized Formula/Video and isolated DOMPurify3.4.18 Clipboard.onCopy before native copy/cut setData. Independent actual event regressions:19/19 source and16/16 installed package; baseline10/16fail. No global exporter-safety claim. Exact artifact=third_party/mind-map/web/package-lock.json; reviewed lock SHA256=863b54d399e36871d3f6792b13d68f22b6e5bddac9ca097581a91500bc8aa9c2; sources={\"third_party/mind-map/simple-mind-map/src/plugins/RichText.js\": \"57a6fdb054889ab5d52ce808de6d7f16bf7d27e32ed7792ff3bfb337a7263a9f\", \"third_party/mind-map/simple-mind-map/src/utils/safeQuillClipboard.mjs\": \"d8e08b9a15212ee7e9a131faefa453b9b9b76fa257ebb9fdce9a29c209db7464\"}; owner=security; review=2027-02-18. Revalidate on graph/target/use changes."
