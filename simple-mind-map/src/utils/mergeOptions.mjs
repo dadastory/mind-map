@@ -16,5 +16,18 @@ const mergeArrays = (target, source, options) => {
   return destination
 }
 
+// Keep canvas elements and other browser objects intact when merging options.
+const isMergeableObject = value => {
+  if (!value || typeof value !== 'object') return false
+  if (Array.isArray(value)) return true
+  const prototype = Object.getPrototypeOf(value)
+  return prototype === Object.prototype || prototype === null
+}
+
 export default (target, source, options = {}) =>
-  deepmerge(target, source, { clone: false, arrayMerge: mergeArrays, ...options })
+  deepmerge(target, source, {
+    clone: false,
+    arrayMerge: mergeArrays,
+    isMergeableObject,
+    ...options
+  })

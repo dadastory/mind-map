@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { JSDOM } from 'jsdom'
 import mergeOptions from '../src/utils/mergeOptions.mjs'
 
 test('native option arrays retain index merging and unique default entries', () => {
@@ -16,6 +17,18 @@ test('native option values retain identity and theme arrays can replace defaults
   assert.deepEqual(mergeOptions({ values: [1] }, { values: [2] }, {
     arrayMerge: (_target, source) => source
   }), { values: [2] })
+})
+
+test('native container elements retain their identity when merged over the default', () => {
+  const { window } = new JSDOM('<div id="canvas"></div>')
+  try {
+    const el = window.document.getElementById('canvas')
+    const options = mergeOptions({ el: null }, { el })
+    assert.equal(options.el, el)
+    assert.equal(typeof options.el.getBoundingClientRect, 'function')
+  } finally {
+    window.close()
+  }
 })
 
 test('untrusted option objects cannot overwrite an inherited property', () => {
