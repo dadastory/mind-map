@@ -31,6 +31,22 @@ test('native container elements retain their identity when merged over the defau
   }
 })
 
+test('merging defaults, current options and overrides retains the native canvas', () => {
+  const { window } = new JSDOM('<div id="canvas"></div>')
+  try {
+    const el = window.document.getElementById('canvas')
+    const options = mergeOptions.all([
+      { el: null, values: [{ size: 16 }] },
+      { el, values: [{ size: 24 }] },
+      { values: [{ font: 'native' }] }
+    ])
+    assert.equal(options.el, el)
+    assert.deepEqual(options.values, [{ size: 24, font: 'native' }])
+  } finally {
+    window.close()
+  }
+})
+
 test('untrusted option objects cannot overwrite an inherited property', () => {
   const actual = mergeOptions({}, JSON.parse('{"__proto__":{"polluted":true}}'))
   assert.equal({}.polluted, undefined)

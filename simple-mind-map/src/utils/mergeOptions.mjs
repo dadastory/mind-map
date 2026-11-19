@@ -24,10 +24,12 @@ const isMergeableObject = value => {
   return prototype === Object.prototype || prototype === null
 }
 
-export default (target, source, options = {}) =>
-  deepmerge(target, source, {
-    clone: false,
-    arrayMerge: mergeArrays,
-    isMergeableObject,
-    ...options
-  })
+const defaults = { clone: false, arrayMerge: mergeArrays, isMergeableObject }
+
+const mergeOptions = (target, source, options = {}) =>
+  deepmerge(target, source, { ...defaults, ...options })
+
+mergeOptions.all = (sources, options = {}) =>
+  deepmerge.all(sources, { ...defaults, ...options })
+
+export default mergeOptions
