@@ -69,7 +69,7 @@
   ],
   "overrides": {
     "dompurify": "3.4.18",
-    "cross-spawn@^5.0.0": "7.0.6",
+    "cross-spawn@^5.0.0": "7.1.2",
     "esbuild": "0.28.2",
     "postcss": "8.5.33",
     "serialize-javascript": "7.1.4",
