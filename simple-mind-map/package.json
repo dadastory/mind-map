@@ -33,13 +33,12 @@
     "mdast-util-from-markdown": "2.1.0",
     "pdf-lib": "1.17.1",
     "quill": "2.0.3",
-    "tern": "0.24.3",
     "uuid": "14.0.3",
     "ws": "8.23.0",
     "xml-js": "1.6.11",
     "y-webrtc": "10.3.0",
     "yjs": "13.6.33",
-    "dompurify": "3.4.18"
+    "dompurify": "3.5.1"
   },
   "keywords": [
     "javascript",
@@ -48,6 +47,11 @@
     "mindMap",
     "MindMap"
   ],
+  "overrides": {
+    "file-entry-cache@6": {
+      "flat-cache": "5.0.0"
+    }
+  },
   "devDependencies": {
     "eslint": "8.57.1",
     "prettier": "3.10.1",
