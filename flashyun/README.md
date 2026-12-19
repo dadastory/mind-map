@@ -1,6 +1,6 @@
-# FlashYun native collaboration integration
+# SOLOMON native collaboration integration
 
-Based on upstream tag `0.20.0` (library `0.14.0-fix.3`). The official Vue 2 Web
+Based on upstream tag `0.21.1` (library `0.14.0-fix.3`). The official Vue 2 Web
 application is built from source; generated JavaScript is never patched.
 
 `Cooperate.js` remains the binding: `data_change`, `set_data`, `node_active`,
