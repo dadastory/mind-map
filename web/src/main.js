@@ -30,8 +30,7 @@ const initApp = () => {
   new Vue({
     render: h => h(App),
     router,
-    store,
-    i18n
+    store
   }).$mount('#app')
 }
 

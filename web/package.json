@@ -19,12 +19,12 @@
     "deepmerge": "4.3.1",
     "element-ui": "2.15.14",
     "highlight.js": "11.12.0",
+    "i18next": "27.2.15",
     "katex": "0.19.1",
     "simple-mind-map": "file:../simple-mind-map",
     "simple-mind-map-plugin-themes": "1.0.1",
     "v-viewer": "1.7.4",
     "vue": "2.7.16",
-    "vue-i18n": "8.28.2",
     "vue-router": "3.6.5",
     "vuex": "3.6.2",
     "yjs": "13.6.33"
